@@ -178,19 +178,20 @@ if (config.family?.elders?.length) {
 // RSVP CONTACTS, TOGGLE BUTTONS 
 // ============================================================================
 const contactsWrap = $("#rsvp-contacts");
+
 if (config.rsvp?.contacts?.length) {
   config.rsvp.contacts.forEach((c) => {
-    if (c.label) contactsWrap.append(el("p", c.label));
-  });
-  const phones = el("div", "", "phones");
-  config.rsvp.contacts.forEach((c) => {
+    if (c.label) {
+      contactsWrap.append(el("p", c.label));
+    }
+
     if (c.phone) {
       const a = el("a", c.phone);
       a.href = `tel:${c.phone.replace(/[^\d+]/g, "")}`;
-      phones.append(a);
+      a.style.marginBottom = "12px";
+      contactsWrap.append(a);
     }
   });
-  if (phones.children.length) contactsWrap.append(phones);
 }
 
 const rsvpForm = $("#rsvp-form");
