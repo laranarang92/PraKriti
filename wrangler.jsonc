@@ -1,6 +1,5 @@
 {
-  // This becomes your project name and address: <name>.pages.dev
-  "name": "our-wedding-invite",
+  "name": "prakriti",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01"
 }
