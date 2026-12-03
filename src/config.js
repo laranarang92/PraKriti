@@ -133,8 +133,8 @@ export default {
     heading: "With Love & RSVP",
     intro: "Kindly confirm your presence with",
     contacts: [
-  { label: "Mr. Mukesh Narang", phone: "+91 98375 44434" },
-  { label: "Mrs. Ritu Narang" },
+  { label: "Mr. Mukesh Narang" },
+  { label: "Mrs. Ritu Narang", phone: "+91 98375 44434" },
   { label: "Mr. Anil Narang", phone: "+91 98370 50613" }
 ],
     formHeading: "Or send your RSVP here",
