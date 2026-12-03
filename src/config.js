@@ -134,7 +134,7 @@ export default {
     intro: "Kindly confirm your presence with",
     contacts: [
       { label: "Mr. Mukesh Narang", phone: "+91 98375 44434" },
-      { label: "Mrs. Ritu Narang" }
+      { label: "Mrs. Ritu Narang" },
       { label: "Mr. Anil Narang, phone: "+91 9837050613" },
     ],
     formHeading: "Or send your RSVP here",
