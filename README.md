@@ -1,13 +1,4 @@
 
-## What to Edit
-
-| What you want to change | File |
-|---|---|
-| Names, blessings, Save the Date, itinerary, venue, loving family, RSVP, hashtag | [`src/config.js`](src/config.js) |
-| Photos (`hero`, `venue`, `closing`, `coverBg`) | Put images inside `public/images/` and update `photos` in `src/config.js` |
-| Song (*Alfaz*) | Save your MP3 as `public/music/alfaz.mp3` |
-| Deep Punjabi pink & parchment shades | `:root` variables at the top of [`src/style.css`](src/style.css) |
-| Cloudflare Pages project name | `name` in [`wrangler.jsonc`](wrangler.jsonc) |
 
 ## Run Locally
 
