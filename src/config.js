@@ -134,7 +134,8 @@ export default {
     intro: "Kindly confirm your presence with",
     contacts: [
       { label: "Mr. Mukesh Narang", phone: "+91 98375 44434" },
-      { label: "Mrs. Ritu Narang" },
+      { label: "Mrs. Ritu Narang" }
+      { label: "Mr. Anil Narang, phone: "+91 9837050613" },
     ],
     formHeading: "Or send your RSVP here",
     sheetWebhookUrl: "https://script.google.com/macros/s/AKfycbwpETqL3C_ZR_ZQOo1Hgh5kQ9JOEJnvh47oT8IHDCNSPhXNVt8bNOOYOkWNuXI50p9F/exec",
