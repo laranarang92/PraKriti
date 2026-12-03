@@ -1,7 +1,4 @@
-// Paste this entire script into:
-// Google Sheet -> Extensions -> Apps Script -> Deploy -> New deployment -> Web app
-// Set "Execute as: Me" and "Who has access: Anyone", then paste the /exec URL
-// into `rsvp.sheetWebhookUrl` inside src/config.js.
+
 
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
