@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900">
+  <defs>
+    <linearGradient id="clbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#f2e2e5"/>
+      <stop offset="100%" stop-color="#d8b2b9"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="900" fill="url(#clbg)"/>
+  <text x="380" y="560" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#703d46" letter-spacing="3">CLOSING PORTRAIT</text>
+  <text x="380" y="596" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic" fill="#845a61">Replace public/images/closing.svg</text>
+</svg>

@@ -1,0 +1,1158 @@
+:root {
+  --outer-dark: #221518;
+  /* Deep warm rosewood viewport backdrop */
+  --rich: #b66875;
+  /* Dusty blush-rose organza pink */
+  --rich-deep: #9c5260;
+  /* Deeper muted rose for hover */
+  --paper: #f5efe3;
+  /* Warm cotton parchment */
+  --paper-soft: #faf5eb;
+  /* Inset Save-the-Date & inputs */
+  --paper-tint: #f2e8da;
+  /* Attire box fill */
+  --ink: #42292f;
+  /* Deep warm plum-taupe text */
+  --ink-muted: #705058;
+  /* Muted rose-taupe secondary text */
+  --gold: #a9814d;
+  /* Antique gold crest & hashtag */
+  --ivory: #fdf8f3;
+  /* Ivory text on pink bands */
+  --hairline: rgba(156, 82, 96, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--outer-dark);
+  color: var(--ink);
+  font: 400 1.06rem/1.6 "Cormorant Garamond", Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+/* Main centered portrait stationery sheet */
+.invitation {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  background: var(--rich);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================================
+   SHARED TYPOGRAPHY & BUTTONS
+   ============================================================================ */
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.script-title {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: 2.35rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.script-title.ivory {
+  color: var(--ivory);
+  font-size: 2.55rem;
+}
+
+.script-title.sub-script {
+  font-size: 1.9rem;
+  margin-bottom: 18px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 0;
+  font: 500 0.72rem/1 "Cormorant Garamond", Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pill-btn.ivory {
+  background: var(--paper-soft);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+.pill-btn.ivory:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.pill-btn.rich {
+  background: var(--rich);
+  color: var(--ivory);
+  box-shadow: 0 8px 20px rgba(156, 82, 96, 0.25);
+}
+
+.pill-btn.rich:hover {
+  background: var(--rich-deep);
+  transform: translateY(-1px);
+}
+
+.flourish {
+  display: block;
+  width: 82px;
+  height: auto;
+  margin: 18px auto;
+  opacity: 0.85;
+}
+
+.mini-rule {
+  width: 44px;
+  height: 1px;
+  margin: 22px auto;
+  background: var(--hairline);
+}
+
+.mini-rule.ivory {
+  background: rgba(253, 248, 243, 0.35);
+}
+
+/* ============================================================================
+   ENTRANCE ENVELOPE COVER 
+   ============================================================================ */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--outer-dark);
+  transition: opacity 0.85s ease 0.4s, visibility 0.85s ease 0.4s;
+}
+
+#cover.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-backdrop {
+  position: absolute;
+  inset: 0;
+  max-width: 470px;
+  margin: 0 auto;
+  background-image:
+    radial-gradient(circle at center, rgba(114, 34, 56, 0.36), rgba(26, 10, 15, 0.92)),
+    url("/images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px) brightness(0.42) saturate(0.8);
+  transform: scale(1.06);
+}
+
+.cover-arch {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 420px);
+  padding: 26px 20px 22px;
+  border-radius: 230px 230px 18px 18px;
+  border: 1px solid rgba(253, 248, 243, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.envelope-stage {
+  margin-top: 6px;
+}
+
+.envelope-wrap {
+  position: relative;
+  width: min(86vw, 362px);
+  margin: 0 auto;
+  transition: transform 0.65s ease;
+}
+
+.opened .envelope-wrap {
+  transform: translateY(-10px) scale(1.03);
+}
+
+.envelope-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.5));
+}
+
+.card-overlay-text {
+  position: absolute;
+  top: 16%;
+  left: 52.5%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 49%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.cover-card-kicker {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: #6c414a;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.card-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 7vw, 2.85rem);
+  line-height: 1.04;
+  color: #621c2f;
+}
+
+.card-amp {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: #824f59;
+  margin: 2px 0;
+}
+
+.card-rule {
+  width: 40px;
+  height: 1px;
+  background: rgba(98, 28, 47, 0.34);
+  margin: 2px 0;
+}
+
+.cover-card-date {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #561627;
+}
+
+.cover-diamond {
+  margin-top: 4px;
+  color: rgba(253, 248, 243, 0.52);
+  font-size: 0.65rem;
+}
+
+/* ============================================================================
+   DISCREET AUDIO PILL (Alfaz)
+   ============================================================================ */
+#music-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(250, 245, 235, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(156, 82, 96, 0.24);
+  color: var(--ink);
+  font: 500 0.76rem/1 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+#music-btn.playing .music-dot {
+  color: var(--rich-deep);
+  animation: pulseNote 1.5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   PARCHMENT ARCH CARDS & REAL BOTANICAL WREATH BORDERS
+   ============================================================================ */
+.frame-band {
+  background: var(--rich);
+  padding: 0 13px 26px;
+}
+
+.rsvp-band {
+  padding-top: 10px;
+  padding-bottom: 0;
+}
+
+.paper-card {
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.paper-u-bottom {
+  border-radius: 0 0 225px 225px;
+}
+
+.paper-arch-both {
+  border-radius: 225px 225px 225px 225px;
+}
+
+.card-inner {
+  padding: 0 26px 8px;
+}
+
+.wreath-top {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.wreath-bottom {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -12px;
+  pointer-events: none;
+}
+
+.arch-header-wreath {
+  padding: 4px 6px 0;
+}
+
+/* ============================================================================
+   HERO & COUPLE SECTION
+   ============================================================================ */
+.hero-photo-block {
+  position: relative;
+  padding: 6px 6px 0;
+}
+
+.hero-photo-block .wreath-top {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -108px;
+}
+
+.arch-portrait {
+  position: relative;
+  z-index: 1;
+  width: 192px;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 999px 999px 10px 10px;
+  border: 1px solid rgba(156, 82, 96, 0.32);
+  background: var(--paper);
+}
+
+.arch-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 7px 7px;
+}
+
+.blessing-intro {
+  margin-top: 26px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.blessing-names {
+  margin-top: 4px;
+  font-size: 1.24rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+.invite-kicker {
+  margin-top: 24px;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.hero-couple {
+  margin: 12px 0 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.couple-italic {
+  font-style: italic;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.weds-word {
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  margin: 4px 0;
+}
+
+.parent-block {
+  margin: 10px 0;
+}
+
+.mini-label {
+  margin-bottom: 6px;
+}
+
+.person-italic {
+  font-style: italic;
+  font-size: 3.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.parent-prefix {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.parent-names {
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.invite-copy {
+  margin: 24px auto 26px;
+  max-width: 340px;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* Save the Date Inset Card */
+.save-card {
+  background: var(--paper-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 8px 26px rgba(156, 82, 96, 0.08);
+}
+
+.date-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: 14px auto 4px;
+  max-width: 280px;
+}
+
+.date-side {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.date-center {
+  padding: 0 18px;
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  line-height: 1;
+}
+
+.date-center strong {
+  font-weight: 400;
+  font-size: 3.1rem;
+  color: var(--ink);
+}
+
+.date-center sup {
+  font-size: 1.05rem;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.date-year {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.date-subtext {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+}
+
+.status-bar {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--rich);
+  color: var(--ivory);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   ITINERARY DAY CARDS 
+   ============================================================================ */
+.arch-title-block {
+  position: relative;
+  z-index: 2;
+  margin-top: -16px;
+  padding: 0 26px;
+}
+
+.arch-title-block .script-title {
+  margin-top: 4px;
+}
+
+.date-rule {
+  margin: 22px 0 28px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.event-block {
+  padding: 6px 0;
+}
+
+.event-art {
+  width: 178px;
+  height: 148px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+
+.event-art img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.event-name {
+  font-size: 1.82rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.event-sub {
+  margin-top: 4px;
+  color: var(--ink-muted);
+}
+
+.event-tagline {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+.event-time {
+  margin-top: 14px;
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+.event-time em {
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+
+.event-place {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.06rem;
+  color: var(--ink);
+}
+
+.pin-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.rituals-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 18px auto 6px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ritual-cell:first-child {
+  border-right: 1px solid var(--hairline);
+}
+
+.ritual-cell .caps {
+  margin-bottom: 4px;
+}
+
+.ritual-time {
+  font-size: 1.48rem;
+  color: var(--ink);
+}
+
+.attire-box {
+  margin: 18px auto 6px;
+  max-width: 310px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  background: var(--paper-tint);
+  border: 1px solid var(--hairline);
+}
+
+.attire-box .caps {
+  font-size: 0.62rem;
+  margin-bottom: 4px;
+}
+
+.attire-box p:last-child {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   VENUE SECTION 
+   ============================================================================ */
+.rich-band {
+  position: relative;
+  background: var(--rich);
+  color: var(--ivory);
+  padding: 46px 26px 52px;
+  overflow: hidden;
+}
+
+.ivory-kicker {
+  color: rgba(253, 248, 243, 0.88);
+  margin-bottom: 6px;
+}
+
+.venue-name {
+  margin-top: 22px;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--ivory);
+}
+
+.venue-brand {
+  margin-top: 10px;
+  color: rgba(253, 248, 243, 0.82);
+}
+
+.venue-addr {
+  margin-top: 4px;
+  font-size: 1.02rem;
+  color: rgba(253, 248, 243, 0.94);
+}
+
+.venue-arch-wrap {
+  margin: 26px auto 26px;
+  width: min(100%, 340px);
+  padding: 4px;
+  border-radius: 180px 180px 14px 14px;
+  border: 1px solid rgba(253, 248, 243, 0.42);
+}
+
+.venue-arch-wrap img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+  border-radius: 176px 176px 10px 10px;
+}
+
+.venue-foot {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: rgba(253, 248, 243, 0.84);
+}
+
+/* ============================================================================
+   OUR LOVING FAMILY 
+   ============================================================================ */
+.family-section {
+  padding-top: 52px;
+  padding-bottom: 58px;
+}
+
+.side-floral {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 68px;
+  height: auto;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.side-floral.left {
+  left: 0;
+}
+
+.side-floral.right {
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.family-list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 1.08rem;
+  color: rgba(253, 248, 243, 0.96);
+}
+
+.family-special-label {
+  position: relative;
+  z-index: 2;
+  color: rgba(253, 248, 243, 0.8);
+  margin-bottom: 4px;
+}
+
+.family-younger {
+  position: relative;
+  z-index: 2;
+  font-size: 1.24rem;
+  color: var(--ivory);
+}
+
+.family-note {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: rgba(253, 248, 243, 0.86);
+}
+
+/* ============================================================================
+   RSVP + MONOGRAM CREST
+   ============================================================================ */
+.rsvp-intro {
+  margin-top: 22px;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+.rsvp-contacts {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+
+.rsvp-contacts .phones {
+  margin-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.rsvp-contacts a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rsvp-form-wrap {
+  margin-top: 26px;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font: 400 1rem/1.4 "Cormorant Garamond", Georgia, serif;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--rich);
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choice-btn {
+  padding: 11px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-soft);
+  color: var(--ink);
+  font: 400 0.92rem/1.1 "Cormorant Garamond", Georgia, serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choice-btn.active {
+  background: var(--rich);
+  color: var(--ivory);
+  border-color: var(--rich);
+}
+
+.submit-wrap {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.closing-summary {
+  white-space: pre-line;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  margin-top: 26px;
+  margin-bottom: 22px;
+}
+
+.monogram-crest {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+}
+
+.crest-ring {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+#monogram-text {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.hashtag-gold {
+  color: var(--gold);
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+/* ============================================================================
+   CLOSING FULL-BLEED PORTRAIT FOOTER
+   ============================================================================ */
+.closing-footer {
+  background: #fff;
+}
+
+.closing-photo-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  overflow: hidden;
+}
+
+.closing-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.closing-overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 36px 24px 86px;
+  background: linear-gradient(to bottom,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.94) 32%,
+      rgba(255, 255, 255, 0.55) 62%,
+      transparent 100%);
+}
+
+.closing-names {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.35rem;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.closing-names em {
+  font-size: 0.9em;
+}
+
+.closing-line {
+  margin-top: 8px;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+}
+
+.closing-meta {
+  margin-top: 12px;
+  letter-spacing: 0.22em;
+}
+
+.closing-hash {
+  margin-top: 10px;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   TOAST & REVEALS
+   ============================================================================ */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 62px;
+  transform: translate(-50%, 12px);
+  z-index: 60;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--outer-dark);
+  color: var(--ivory);
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulseNote {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .arch-title-block {
+    margin-top: -10px;
+  }
+
+  .paper-u-bottom,
+  .paper-arch-both {
+    border-bottom-left-radius: 195px;
+    border-bottom-right-radius: 195px;
+  }
+
+  .paper-arch-both {
+    border-top-left-radius: 195px;
+    border-top-right-radius: 195px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .invitation {
+    max-width: 100%;
+  }
+
+  .person-italic {
+    font-size: 3rem;
+  }
+
+  .card-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .arch-portrait {
+    width: 192px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 767px) {
+  .invitation {
+    max-width: 600px;
+  }
+
+  .person-italic {
+    font-size: 3.5rem;
+  }
+
+  .card-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .arch-portrait {
+    width: 240px;
+  }
+}
+
+/* Laptops and desktops */
+@media (min-width: 768px) {
+  .invitation {
+    max-width: 850px;
+  }
+
+  .frame-band {
+    padding: 0 24px 36px;
+  }
+
+  .card-inner {
+    padding-left: 65px;
+    padding-right: 65px;
+  }
+
+  .person-italic {
+    font-size: 4rem;
+  }
+
+  .arch-portrait {
+    width: 280px;
+  }
+
+  .hero-photo-block .wreath-top {
+    margin-bottom: -160px;
+  }
+
+  .paper-u-bottom {
+    border-radius: 0 0 400px 400px;
+  }
+
+  .paper-arch-both {
+    border-radius: 400px;
+  }
+
+  .event-art {
+    width: 230px;
+    height: 190px;
+  }
+
+  .event-name {
+    font-size: 2.2rem;
+  }
+
+  .save-card {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .venue-arch-wrap {
+    max-width: 450px;
+  }
+
+  .closing-photo-wrap img {
+    height: 850px;
+  }
+
+  .rsvp-form {
+    max-width: 450px;
+  }
+
+  .cover-backdrop {
+    max-width: 850px;
+  }
+}

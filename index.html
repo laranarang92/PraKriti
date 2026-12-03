@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#b66875" />
+  <title>Wedding Invitation</title>
+  <meta name="description" content="With divine blessings, join us in celebrating our wedding." />
+</head>
+
+<body>
+  <!-- ================================================================
+         ENTRANCE ENVELOPE COVER
+         ================================================================ -->
+  <div id="cover" role="dialog" aria-label="Wedding invitation cover">
+    <div class="cover-backdrop" id="cover-backdrop" aria-hidden="true"></div>
+    <div class="cover-arch">
+      <div class="envelope-stage">
+        <div class="envelope-wrap">
+          <img src="/art/envelope-card.png" class="envelope-img" alt="" aria-hidden="true" />
+          <div class="card-overlay-text">
+            <p class="caps cover-card-kicker">Together With Their Families</p>
+            <div class="card-names">
+              <span data-bride></span>
+              <em class="card-amp">&amp;</em>
+              <span data-groom></span>
+            </div>
+            <span class="card-rule" aria-hidden="true"></span>
+            <p class="cover-card-date" data-text="coverDate"></p>
+          </div>
+        </div>
+      </div>
+
+      <button id="open" class="pill-btn ivory" type="button">OPEN INVITATION</button>
+      <span class="cover-diamond" aria-hidden="true">&#9670;</span>
+    </div>
+  </div>
+
+  <!-- Discreet Audio Toggle Pill (Alfaz) -->
+  <button id="music-btn" type="button" aria-label="Toggle music">
+    <span class="music-dot" aria-hidden="true">&#9835;</span>
+    <span id="music-label">Alfaz</span>
+  </button>
+  <audio id="song" loop preload="auto"></audio>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================================================================
+         MAIN STATIONERY COLUMN
+         ================================================================ -->
+  <main class="invitation">
+    <!-- 1. HERO + COUPLE + SAVE THE DATE -->
+    <div class="frame-band">
+      <section class="paper-card paper-u-bottom reveal">
+        <div class="hero-photo-block">
+          <img src="/art/wreath-top.png" class="wreath-top" alt="" aria-hidden="true" />
+          <div class="arch-portrait">
+            <img data-photo="hero" alt="The couple" />
+          </div>
+        </div>
+
+        <div class="card-inner">
+          <p class="blessing-intro" data-text="blessingsIntro"></p>
+          <p class="blessing-names" data-text="blessings"></p>
+
+          <p class="caps invite-kicker" data-text="inviteHeading"></p>
+
+          <div class="parent-block">
+            <p class="caps mini-label">THE BRIDE</p>
+            <p class="person-italic" data-bride></p>
+            <p class="parent-prefix" data-text="bride.parentsPrefix"></p>
+            <p class="parent-names" data-text="bride.parents"></p>
+          </div>
+
+          <p class="weds-word" style="margin: 24px 0;">weds</p>
+
+          <div class="parent-block">
+            <p class="caps mini-label">THE GROOM</p>
+            <p class="person-italic" data-groom></p>
+            <p class="parent-prefix" data-text="groom.parentsPrefix"></p>
+            <p class="parent-names" data-text="groom.parents"></p>
+          </div>
+
+          <p class="invite-copy" data-text="inviteMessage"></p>
+
+          <!-- Save the Date Inset Card -->
+          <div class="save-card">
+            <h2 class="script-title">Save the Date</h2>
+            <div class="date-split">
+              <span class="date-side" data-text="saveTheDate.dayOfWeek"></span>
+              <span class="date-center">
+                <strong data-text="saveTheDate.dayNumber"></strong><sup data-text="saveTheDate.daySuffix"></sup>
+              </span>
+              <span class="date-side" data-text="saveTheDate.month"></span>
+            </div>
+            <p class="date-year" data-text="saveTheDate.year"></p>
+            <p class="date-subtext" data-text="saveTheDate.subtext"></p>
+            <div class="status-bar" id="status-bar"></div>
+          </div>
+        </div>
+
+        <img src="/art/wreath-bottom.png" class="wreath-bottom" alt="" aria-hidden="true" />
+      </section>
+    </div>
+
+    <!-- 2. ITINERARY ARCH CARDS -->
+    <div id="itinerary-root"></div>
+
+    <!-- 3. VENUE -->
+    <section class="rich-band venue-section reveal">
+      <p class="caps ivory-kicker" data-text="venue.eyebrow"></p>
+      <h2 class="script-title ivory" data-text="venue.heading"></h2>
+
+      <h3 class="venue-name" data-text="venue.name"></h3>
+      <p class="caps venue-brand" data-text="venue.brand"></p>
+      <p class="venue-addr" data-text="venue.address"></p>
+
+      <div class="venue-arch-wrap">
+        <img data-photo="venue" alt="Wedding venue" />
+      </div>
+
+      <a id="map-link" class="pill-btn ivory" target="_blank" rel="noopener">OPEN IN MAPS</a>
+      <p class="venue-foot" data-text="venue.footerNote"></p>
+    </section>
+
+    <!-- 4. OUR LOVING FAMILY -->
+    <section class="rich-band family-section reveal" id="family-section">
+      <img src="/art/side-floral.png" class="side-floral left" alt="" aria-hidden="true" />
+      <img src="/art/side-floral.png" class="side-floral right" alt="" aria-hidden="true" />
+
+      <p class="caps ivory-kicker" data-text="family.eyebrow"></p>
+      <h2 class="script-title ivory" data-text="family.heading"></h2>
+
+      <ul id="family-elders" class="family-list"></ul>
+      <div class="mini-rule ivory" aria-hidden="true"></div>
+      <p class="caps family-special-label" data-text="family.specialLabel"></p>
+      <p class="family-younger" data-text="family.younger"></p>
+      <p class="family-note" data-text="family.closingNote"></p>
+    </section>
+
+    <!-- 5. RSVP + MONOGRAM CREST -->
+    <div class="frame-band rsvp-band">
+      <section class="paper-card paper-arch-both reveal">
+        <img src="/art/wreath-top.png" class="wreath-top arch-header-wreath" alt="" aria-hidden="true" />
+
+        <div class="card-inner">
+          <div class="arch-title-block">
+            <p class="caps mini-label" data-text="rsvp.eyebrow"></p>
+            <h2 class="script-title" data-text="rsvp.heading"></h2>
+          </div>
+
+          <p class="rsvp-intro" data-text="rsvp.intro"></p>
+          <div id="rsvp-contacts" class="rsvp-contacts"></div>
+
+          <div id="rsvp-form-wrap" class="rsvp-form-wrap">
+            <h3 class="script-title sub-script" data-text="rsvp.formHeading"></h3>
+
+            <form id="rsvp-form" class="rsvp-form">
+              <label class="field">
+                <span>Your name</span>
+                <input name="guest" required />
+              </label>
+
+              <div class="field">
+                <span>Will you join us?</span>
+                <div class="choice-row" role="group" aria-label="Attendance response">
+                  <button type="button" class="choice-btn active" data-reply="Joyfully accepts">Joyfully
+                    accepts</button>
+                  <button type="button" class="choice-btn" data-reply="Regretfully declines">Regretfully
+                    declines</button>
+                </div>
+                <input type="hidden" name="reply" value="Joyfully accepts" />
+              </div>
+
+              <label class="field">
+                <span>Number of guests, including you</span>
+                <input name="count" type="number" min="1" max="20" value="1" />
+              </label>
+
+              <label class="field">
+                <span>Message for the couple (optional)</span>
+                <textarea name="note" rows="3"></textarea>
+              </label>
+
+              <div class="submit-wrap">
+                <button type="submit" class="pill-btn rich">SEND MY RSVP</button>
+              </div>
+            </form>
+          </div>
+
+          <p class="closing-summary" data-text="closing.summary"></p>
+
+          <!-- Antique Gold Monogram Crest -->
+          <div class="monogram-crest" aria-hidden="true">
+            <img src="/art/kp-crest.png" id="crest-img" class="crest-ring" alt="K&P Monogram" />
+            <span id="monogram-text"></span>
+          </div>
+
+          <p class="hashtag-gold" data-text="closing.hashtag"></p>
+        </div>
+
+        <img src="/art/wreath-bottom.png" class="wreath-bottom" alt="" aria-hidden="true" />
+      </section>
+    </div>
+
+    <!-- 6. CLOSING FULL-BLEED PHOTOGRAPH FOOTER -->
+    <footer class="closing-footer reveal">
+      <div class="closing-photo-wrap">
+        <img data-photo="closing" alt="The couple" />
+        <div class="closing-overlay">
+          <h2 class="closing-names">
+            <span data-bride></span> <em>&amp;</em> <span data-groom></span>
+          </h2>
+          <p class="closing-line" data-text="closing.footerLine"></p>
+          <p class="caps closing-meta" data-text="closing.footerMeta"></p>
+          <p class="closing-hash" data-text="closing.hashtag"></p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

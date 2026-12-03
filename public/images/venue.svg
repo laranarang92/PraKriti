@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820">
+  <defs>
+    <linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6ece8"/>
+      <stop offset="100%" stop-color="#e5c8cd"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="820" fill="url(#vbg)"/>
+  <path d="M180 560V360c0-110 90-200 200-200s200 90 200 200v200" fill="none" stroke="#9c5260" stroke-width="2" opacity="0.35"/>
+  <text x="380" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#703d46" letter-spacing="3">VENUE PHOTO</text>
+  <text x="380" y="442" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic" fill="#845a61">Replace public/images/venue.svg</text>
+</svg>
