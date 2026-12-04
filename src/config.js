@@ -2,7 +2,7 @@ export default {
   // Browser tab & link preview
   siteTitle: "Kritika & Pratyush — Wedding Invitation",
   siteDescription:
-    "With the blessings of Smt. Krishna Rani & Late Shri Mulakh Raj Narang, join us to celebrate Kritika & Pratyush.",
+    "With the blessings of Smt. Krishna Rani Narang & Late Shri Mulakh Raj Narang, join us to celebrate Kritika & Pratyush.",
 
   // Couple & Parents
   bride: {
