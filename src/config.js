@@ -19,7 +19,7 @@ export default {
   // Opening cover & blessings
   coverDate: "18 · 01 · 2027",
   blessingsIntro: "With the blessings of",
-  blessings: "Smt. Krishna Rani\n& Late Shri Mulakh Raj Narang",
+  blessings: "Smt. Krishna Rani Narang\n& Late Shri Mulakh Raj Narang",
   inviteHeading: "WE CORDIALLY INVITE YOU TO CELEBRATE\nTHE WEDDING FESTIVITIES OF OUR BELOVED GRANDDAUGHTER",
   inviteMessage: "As they embark on a beautiful journey of togetherness.",
 
